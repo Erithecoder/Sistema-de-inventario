@@ -1,25 +1,31 @@
 <?php
-// 1. IMPORTAMOS LA CONEXIÓN Y SESIONES
 include 'conexion.php';
 
-// 2. SEGURIDAD: Barrera de acceso
-// Si no existe la variable de sesión 'usuario', significa que intentan entrar sin loguearse.
 if (!isset($_SESSION['usuario'])) {
-    header("Location: login.php"); // Expulsado al login
+    header("Location: login.php");
     exit();
 }
 
-// Guardamos el rol en una variable para que sea más fácil usarla luego
 $rol_usuario = $_SESSION['rol'];
 
-// 3. OBTENER LOS PRODUCTOS DE LA BASE DE DATOS
+// 1. LÓGICA DE BÚSQUEDA
+// Capturamos el término de búsqueda si existe, sino lo dejamos vacío
+$busqueda = isset($_GET['busqueda']) ? trim($_GET['busqueda']) : '';
+
 try {
-    // Consulta sencilla para traer todo el inventario
-    $sql = "SELECT * FROM productos";
-    // Usamos query() en lugar de prepare() porque no estamos inyectando variables externas (es seguro aquí)
-    $stmt = $conexion->query($sql); 
-    // fetchAll() guarda todos los resultados en un arreglo asociativo
-    $productos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    if ($busqueda !== '') {
+        // Si hay búsqueda, usamos LIKE para buscar en nombre o descripción
+        $sql = "SELECT * FROM productos WHERE nombre LIKE :busqueda OR descripcion LIKE :busqueda";
+        $stmt = $conexion->prepare($sql);
+        // Los comodines % indican que el texto puede estar en cualquier parte de la palabra
+        $stmt->execute([':busqueda' => '%' . $busqueda . '%']);
+        $productos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } else {
+        // Si no hay búsqueda, traemos todo normalmente
+        $sql = "SELECT * FROM productos";
+        $stmt = $conexion->query($sql);
+        $productos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 } catch (PDOException $e) {
     die("Error al cargar los productos: " . $e->getMessage());
 }
@@ -31,19 +37,19 @@ try {
     <meta charset="UTF-8">
     <title>Inventario - La Sombrilla de Totoro</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body class="bg-light">
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-success mb-4 shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-dark bg-success mb-5 shadow-sm py-2">
     <div class="container">
         
-        <!-- Marca y Logo -->
         <a class="navbar-brand d-flex align-items-center" href="index.php">
-            <img src="logo.png" alt="Logo Totoro" height="55" class="me-2">
-            <span class="fw-bold">La Sombrilla de Totoro</span>
+            <img src="logo.png" alt="Logo Totoro" height="80" class="me-3" 
+                 style="filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3)); margin-top: -10px; margin-bottom: -10px; position: relative; z-index: 10;">
+            <span class="fw-bold fs-4">La Sombrilla de Totoro</span> 
         </a>
         
-        <!-- Controles de Usuario -->
         <div class="d-flex align-items-center">
             <span class="navbar-text text-white me-3 mb-0">
                 Hola, <b><?php echo htmlspecialchars($_SESSION['usuario']); ?></b> (<?php echo ucfirst($rol_usuario); ?>)
@@ -59,13 +65,25 @@ try {
 <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h2>Inventario de Productos</h2>
-        
         <div>
             <?php if ($rol_usuario === 'admin'): ?>
                 <a href="usuarios.php" class="btn btn-secondary">Gestionar Usuarios</a>
                 <a href="crear_producto.php" class="btn btn-primary">Nuevo Producto</a>
             <?php endif; ?>
             <a href="reporte.php" class="btn btn-warning" target="_blank">Imprimir PDF</a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-3">
+        <div class="card-body p-2">
+            <form action="index.php" method="GET" class="d-flex m-0">
+                <input type="text" name="busqueda" class="form-control me-2" placeholder="Buscar por nombre o descripción..." value="<?php echo htmlspecialchars($busqueda); ?>">
+                <button type="submit" class="btn btn-success px-4">Buscar</button>
+                
+                <?php if ($busqueda !== ''): ?>
+                    <a href="index.php" class="btn btn-outline-secondary ms-2">Limpiar</a>
+                <?php endif; ?>
+            </form>
         </div>
     </div>
 
@@ -110,7 +128,9 @@ try {
                         <?php endforeach; ?>
                     <?php else: ?>
                         <tr>
-                            <td colspan="6" class="text-center text-muted py-3">No hay productos en el inventario.</td>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                <?php echo ($busqueda !== '') ? 'No se encontraron productos que coincidan con su búsqueda.' : 'No hay productos en el inventario.'; ?>
+                            </td>
                         </tr>
                     <?php endif; ?>
                 </tbody>

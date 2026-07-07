@@ -1,0 +1,78 @@
+/* 1. FONDO Y TEXTO GENERAL */
+:root {
+    --bs-body-bg: #f4f1ea; 
+    --bs-body-color: #4a4036; 
+}
+
+/* 2. BARRA DE NAVEGACIÓN Y TEXTOS VERDES */
+.bg-success { background-color: #5c7c59 !important; }
+.text-success { color: #5c7c59 !important; }
+
+/* 3. BOTONES (Sobrescribimos las variables nativas de Bootstrap 5) */
+
+/* Botones Verdes (Guardar / Buscar) */
+.btn-success {
+    --bs-btn-bg: #5c7c59;
+    --bs-btn-border-color: #5c7c59;
+    --bs-btn-hover-bg: #4a6647;
+    --bs-btn-hover-border-color: #4a6647;
+}
+
+/* Botones Morados (Nuevo / Editar) */
+.btn-primary {
+    --bs-btn-bg: #7d6b91;
+    --bs-btn-border-color: #7d6b91;
+    --bs-btn-hover-bg: #635375;
+    --bs-btn-hover-border-color: #635375;
+}
+
+/* Botones Morados con borde (Editar en tabla) */
+.btn-outline-primary {
+    --bs-btn-color: #7d6b91;
+    --bs-btn-border-color: #7d6b91;
+    --bs-btn-hover-bg: #7d6b91;
+    --bs-btn-hover-border-color: #7d6b91;
+}
+
+/* Botones Rojos (Cerrar Sesión) */
+.btn-danger {
+    --bs-btn-bg: #c26d5c;
+    --bs-btn-border-color: #c26d5c;
+    --bs-btn-hover-bg: #a35a4b;
+    --bs-btn-hover-border-color: #a35a4b;
+}
+
+/* Botones Rojos con borde (Eliminar en tabla) */
+.btn-outline-danger {
+    --bs-btn-color: #c26d5c;
+    --bs-btn-border-color: #c26d5c;
+    --bs-btn-hover-bg: #c26d5c;
+    --bs-btn-hover-border-color: #c26d5c;
+}
+
+/* Botón Amarillo (Imprimir PDF) */
+.btn-warning {
+    --bs-btn-bg: #d9a05b;
+    --bs-btn-border-color: #d9a05b;
+    --bs-btn-hover-bg: #b8864a;
+    --bs-btn-hover-border-color: #b8864a;
+    --bs-btn-color: white;
+    --bs-btn-hover-color: white;
+}
+
+/* 4. BLINDAR TABLAS Y TARJETAS (Quita el efecto sucio) */
+.card { 
+    background-color: #ffffff !important; 
+    border-color: #e3dec3 !important; 
+}
+
+.table-dark th, .table-dark td { 
+    background-color: #4a4036 !important; 
+    border-color: #3b332b !important; 
+    color: #f4f1ea !important;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: #fdfaf3 !important;
+    color: #4a4036 !important;
+}
