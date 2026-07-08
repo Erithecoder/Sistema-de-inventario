@@ -44,53 +44,55 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <title>Nuevo Producto - La Sombrilla de Totoro</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="estilos.css?v=<?php echo time(); ?>">
+    <link rel="icon" type="image/png" href="logo.png">
 </head>
-<body class="bg-light">
+<body>
 
-<div class="container mt-5" style="max-width: 600px;">
-    <div class="card shadow-sm">
-        <div class="card-header bg-success text-white">
-            <h4 class="mb-0">Agregar Nuevo Producto</h4>
-        </div>
-        <div class="card-body">
-            
-            <?php if (!empty($error)): ?>
-                <div class="alert alert-danger"><?php echo $error; ?></div>
-            <?php endif; ?>
+<nav class="navbar">
+    <a class="navbar-brand" href="index.php">
+        <img src="logo.png" alt="Logo Totoro">
+        <span>⬅ Volver al Inventario</span>
+    </a>
+</nav>
 
-            <form action="crear_producto.php" method="POST">
-                <div class="mb-3">
-                    <label class="form-label fw-bold">Nombre del Producto</label>
-                    <input type="text" name="nombre" class="form-control" required>
-                </div>
-                
-                <div class="mb-3">
-                    <label class="form-label fw-bold">Descripción</label>
-                    <textarea name="descripcion" class="form-control" rows="3"></textarea>
-                </div>
-                
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label fw-bold">Cantidad Inicial</label>
-                        <input type="number" name="cantidad" class="form-control" value="0" min="0" required>
-                    </div>
-                    
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label fw-bold">Precio ($)</label>
-                        <!-- step="0.01" permite ingresar decimales en el input -->
-                        <input type="number" name="precio" class="form-control" step="0.01" min="0" required>
-                    </div>
-                </div>
-                
-                <div class="d-flex justify-content-end gap-2 mt-3">
-                    <a href="index.php" class="btn btn-secondary">Cancelar</a>
-                    <button type="submit" class="btn btn-success">Guardar Producto</button>
-                </div>
-            </form>
+<div class="container form-container">
+    <div class="card">
+        <h2 class="text-center text-verde-bosque mb-20">Agregar Nuevo Producto</h2>
+        
+        <?php if (!empty($error)): ?>
+            <div class="alert-error">
+                <?php echo $error; ?>
+            </div>
+        <?php endif; ?>
+
+        <form action="crear_producto.php" method="POST">
+            <div class="form-group">
+                <label>Nombre del Producto</label>
+                <input type="text" name="nombre" class="form-control" required>
+            </div>
             
-        </div>
+            <div class="form-group">
+                <label>Descripción</label>
+                <textarea name="descripcion" class="form-control" rows="3"></textarea>
+            </div>
+            
+            <div class="d-flex gap-2 form-group">
+                <div class="flex-1">
+                    <label>Cantidad Inicial</label>
+                    <input type="number" name="cantidad" class="form-control" value="0" min="0" required>
+                </div>
+                <div class="flex-1">
+                    <label>Precio ($)</label>
+                    <input type="number" name="precio" class="form-control" step="0.01" min="0" required>
+                </div>
+            </div>
+            
+            <div class="d-flex gap-2 mt-30">
+                <a href="index.php" class="btn btn-outline-danger flex-1">Cancelar</a>
+                <button type="submit" class="btn btn-success flex-1">Guardar Producto</button>
+            </div>
+        </form>
     </div>
 </div>
 
